@@ -38,6 +38,15 @@ Ajouter une entrée dans le tableau `ROUTES` de `index.js` (`match` sur le
 préfixe de domaine, `load` qui pointe vers le `src/handler.js` de la
 nouvelle app, en dossier frère de celui-ci).
 
+**Variables d'environnement** : toutes les apps partagent le même
+`process.env` (même process Node). `dotenv` n'écrase jamais une variable
+déjà définie, donc deux apps utilisant des noms génériques (`PORT`,
+`DB_HOST`, `NODE_ENV`...) se marchent dessus silencieusement — la
+deuxième app chargée hérite des valeurs de la première. Chaque app doit
+préfixer toutes ses variables `.env` avec un identifiant unique (ex :
+`KANJI_DB_HOST`, `KANJI_PORT` pour l'app Kanji). Vérifier qu'aucune
+nouvelle app n'utilise un nom déjà pris par une autre avant de l'ajouter.
+
 ## Limite connue
 
 Les apps partagent un seul process : un redémarrage de l'environnement
